@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayjar - Privacy Policy / Chính sách quyền riêng tư</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f7f2eb; color: #17181c; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+  p, li { color: #17181c; }
+  .muted { color: #4a4d56; }
+  hr { border: 0; border-top: 1px solid #e3ddd3; margin: 48px 0; }
+  a { color: #b9431f; }
+  ul { padding-left: 1.2em; }
+  code { font-size: 0.9em; background: #efeae2; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Dayjar Privacy Policy</h1>
+<p class="muted">Last updated: 15 December 2026 &middot; App: Dayjar (tech.vietbyte.dearfutureme) &middot; Developer: VietByte &middot; <a href="#vi">Tiếng Việt bên dưới</a></p>
+
+<p>Dayjar is a private diary with a lock: a mood each day, entries with photos and voice notes, habits, statistics and letters to your future self. This policy explains what the app does with your information. The short version: your diary stays on your phone, encrypted. The developer has no server and receives none of your data.</p>
+
+<h2>Data kept on your phone</h2>
+<ul>
+  <li>Your entries, moods, habits, letters, photos and voice notes are stored only on your phone. The database is encrypted with SQLCipher; photos and voice notes are encrypted files (AES-256-GCM). The keys are protected by the phone's Android Keystore.</li>
+  <li>Your PIN is never stored. The app keeps only a salted, hardware-bound hash of it to check it.</li>
+  <li>Settings (such as fingerprint unlock or blocking screenshots), your plan (Free, Yearly or Lifetime), the time of the last internet time check and, if you connect Google Drive, the address of that Google account are kept in the app's private storage on the phone.</li>
+  <li>Android's own cloud backup and device-to-device transfer are turned off for Dayjar.</li>
+</ul>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>): to record a voice note, only while you record. Recordings are encrypted as soon as you stop.</li>
+  <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>): habit reminders you set, and a quiet notice on the day a letter opens. They are created on the phone; a reminder never shows the habit's name.</li>
+  <li><strong>Run at startup</strong> (<code>RECEIVE_BOOT_COMPLETED</code>): to set your reminders and letter days again after the phone restarts.</li>
+  <li><strong>Biometrics</strong> (<code>USE_BIOMETRIC</code>): fingerprint unlock, if you turn it on. Your fingerprint never leaves the phone's secure hardware and is never seen by the app.</li>
+  <li><strong>Internet and network state</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): for internet time and for your own Google Drive, described below; the nightly Drive copy waits for Wi-Fi.</li>
+  <li><strong>Google Play Billing</strong> (<code>BILLING</code>): to buy Lifetime or Yearly.</li>
+  <li><strong>Background work</strong> (<code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, added by Android's WorkManager): to let the nightly Drive copy finish.</li>
+</ul>
+<p>Dayjar does not ask for the camera, storage, location or contacts. Photos come from the system photo picker or the system camera app, and are re-encoded on import, which removes their location data. Backup files are saved and opened through the system file picker.</p>
+
+<h2>Network connections</h2>
+<p>The diary works with no network. These are the only connections the app makes:</p>
+<ul>
+  <li><strong>Internet time.</strong> So that a letter cannot be opened early by changing the phone's clock, the app sends a bare HTTPS request to <code>www.google.com/generate_204</code> and <code>www.cloudflare.com/cdn-cgi/trace</code> and reads only the <code>Date</code> header of the answers. The requests carry no cookies, no account, no identifier and none of your data. They are made only while a letter is waiting for its date or is being sealed for one, and normally no more than once every six hours. Google and Cloudflare see the request's IP address, as with any website.</li>
+  <li><strong>Google Play Billing.</strong> Prices, purchases and restoring them go through the Google Play Store app on your phone, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Dayjar keeps only the resulting plan on the phone. The billing library's usage reporting is removed from the app.</li>
+  <li><strong>Google Drive backup, only if you connect it.</strong> When you tap Connect Google Drive, Google asks you to allow Dayjar access to its own hidden app folder in your Drive (<code>drive.appdata</code>) and to your account's email address (<code>email</code>), which is shown on the backup page. Each copy of your book is encrypted on the phone before it is uploaded, with AES-256-GCM under a key made from your backup password, and is stored in that hidden folder of your own Drive. Google sees the file's name (the date and time of the copy) and its size, not its contents. Dayjar cannot see any other file in your Drive. Without your backup password nobody can open a copy, including the developer. Disconnecting withdraws the access at Google.</li>
+</ul>
+<p>Opening this policy from the app, or managing a subscription in Google Play, opens your browser or the Play Store.</p>
+
+<h2>Data we collect</h2>
+<p>None. Dayjar has no account, no developer server, no analytics, no crash-reporting service, no advertising and no tracking, and it uses no AI. We do not collect, sell or share any personal information. Your writing leaves the phone only when you choose to: as a backup file you save, as an encrypted copy in your own Google Drive, or as a letter you hand over through the share sheet.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+  <li>Any entry, letter or habit can be deleted in the app.</li>
+  <li>To erase the whole book: Android Settings &gt; Apps &gt; Dayjar &gt; Storage &gt; Clear storage, or uninstall the app. Both delete everything on the phone, including the keys, and cannot be undone.</li>
+  <li>Google Drive: in Dayjar, Settings &gt; Backup &gt; Google Drive &gt; Disconnect stops the copies and deletes the key kept on the phone. The copies already made stay hidden in your Drive until you delete them in Google Drive: Settings &gt; Manage apps &gt; Dayjar &gt; Options &gt; Delete hidden app data.</li>
+  <li>Backup files you saved are ordinary files; delete them wherever you put them.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Dayjar is not directed at children and does not collect information from anyone, including children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:admin@vietbyte.tech">admin@vietbyte.tech</a></p>
+
+<hr>
+
+<h1 id="vi" lang="vi">Chính sách quyền riêng tư của Dayjar</h1>
+<p class="muted" lang="vi">Cập nhật lần cuối: 15 tháng 12 năm 2026 &middot; Ứng dụng: Dayjar (tech.vietbyte.dearfutureme) &middot; Nhà phát triển: VietByte</p>
+
+<p lang="vi">Dayjar là cuốn nhật ký riêng có khoá: tâm trạng mỗi ngày, trang viết kèm ảnh và ghi âm, thói quen, thống kê và thư gửi bạn trong tương lai. Chính sách này giải thích ứng dụng làm gì với thông tin của bạn. Tóm tắt: nhật ký nằm trên điện thoại của bạn và được mã hoá. Nhà phát triển không có máy chủ và không nhận bất kỳ dữ liệu nào của bạn.</p>
+
+<h2 lang="vi">Dữ liệu lưu trên điện thoại</h2>
+<ul lang="vi">
+  <li>Trang viết, tâm trạng, thói quen, thư, ảnh và ghi âm chỉ được lưu trên điện thoại của bạn. Cơ sở dữ liệu được mã hoá bằng SQLCipher; ảnh và ghi âm là các tệp đã mã hoá (AES-256-GCM). Khoá được bảo vệ bởi Android Keystore của máy.</li>
+  <li>Mã PIN không bao giờ được lưu. Ứng dụng chỉ giữ một giá trị băm có muối, gắn với phần cứng của máy, để kiểm tra PIN.</li>
+  <li>Cài đặt (như mở bằng vân tay hay chặn chụp màn hình), gói của bạn (Miễn phí, Gói năm hoặc Trọn đời), thời điểm kiểm giờ internet gần nhất và, nếu bạn kết nối Google Drive, địa chỉ của tài khoản Google đó được giữ trong bộ nhớ riêng của ứng dụng trên máy.</li>
+  <li>Sao lưu đám mây và chuyển dữ liệu giữa hai máy của Android đều bị tắt cho Dayjar.</li>
+</ul>
+
+<h2 lang="vi">Quyền truy cập</h2>
+<ul lang="vi">
+  <li><strong>Micrô</strong> (<code>RECORD_AUDIO</code>): để ghi âm, chỉ trong lúc bạn ghi. Bản ghi được mã hoá ngay khi bạn dừng.</li>
+  <li><strong>Thông báo</strong> (<code>POST_NOTIFICATIONS</code>): nhắc thói quen bạn đặt, và một thông báo nhẹ vào ngày thư được mở. Thông báo được tạo trên máy; lời nhắc không bao giờ hiện tên thói quen.</li>
+  <li><strong>Chạy khi khởi động</strong> (<code>RECEIVE_BOOT_COMPLETED</code>): để đặt lại lời nhắc và ngày mở thư sau khi điện thoại khởi động lại.</li>
+  <li><strong>Sinh trắc học</strong> (<code>USE_BIOMETRIC</code>): mở bằng vân tay, nếu bạn bật. Vân tay không bao giờ rời phần cứng bảo mật của máy và ứng dụng không bao giờ thấy nó.</li>
+  <li><strong>Internet và trạng thái mạng</strong> (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>): để lấy giờ internet và dùng Google Drive của chính bạn, như mô tả bên dưới; bản sao Drive mỗi đêm chờ có Wi-Fi.</li>
+  <li><strong>Google Play Billing</strong> (<code>BILLING</code>): để mua gói Trọn đời hoặc Gói năm.</li>
+  <li><strong>Chạy nền</strong> (<code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, do WorkManager của Android thêm vào): để bản sao Drive mỗi đêm chạy xong.</li>
+</ul>
+<p lang="vi">Dayjar không xin quyền camera, bộ nhớ, vị trí hay danh bạ. Ảnh lấy từ trình chọn ảnh hoặc ứng dụng camera của hệ thống, và được mã hoá lại khi nhập, việc này xoá dữ liệu vị trí trong ảnh. Tệp sao lưu được lưu và mở qua trình chọn tệp của hệ thống.</p>
+
+<h2 lang="vi">Kết nối mạng</h2>
+<p lang="vi">Nhật ký chạy được khi không có mạng. Đây là những kết nối duy nhất ứng dụng thực hiện:</p>
+<ul lang="vi">
+  <li><strong>Giờ internet.</strong> Để không ai mở thư sớm bằng cách chỉnh đồng hồ điện thoại, ứng dụng gửi một yêu cầu HTTPS trống tới <code>www.google.com/generate_204</code> và <code>www.cloudflare.com/cdn-cgi/trace</code> và chỉ đọc tiêu đề <code>Date</code> trong câu trả lời. Yêu cầu không có cookie, tài khoản, mã định danh hay dữ liệu nào của bạn. Ứng dụng chỉ gửi khi có thư đang chờ tới ngày hoặc đang được niêm phong theo ngày, và thường không quá sáu giờ một lần. Google và Cloudflare thấy địa chỉ IP của yêu cầu, như với mọi trang web.</li>
+  <li><strong>Google Play Billing.</strong> Giá, giao dịch mua và khôi phục đều đi qua ứng dụng Google Play Store trên máy bạn, theo <a href="https://policies.google.com/privacy?hl=vi">chính sách quyền riêng tư của Google</a>. Dayjar chỉ giữ gói đã mua trên máy. Phần báo cáo sử dụng của thư viện thanh toán đã được gỡ khỏi ứng dụng.</li>
+  <li><strong>Sao lưu Google Drive, chỉ khi bạn kết nối.</strong> Khi bạn bấm Kết nối Google Drive, Google hỏi bạn có cho Dayjar vào thư mục ẩn riêng của ứng dụng trong Drive (<code>drive.appdata</code>) và xem địa chỉ email của tài khoản (<code>email</code>), dùng để hiện trên trang sao lưu. Mỗi bản sao của cuốn sổ được mã hoá trên máy trước khi tải lên, bằng AES-256-GCM với khoá tạo từ mật khẩu sao lưu của bạn, và nằm trong thư mục ẩn đó trong Drive của chính bạn. Google thấy tên tệp (ngày giờ của bản sao) và dung lượng, không thấy nội dung. Dayjar không thấy tệp nào khác trong Drive của bạn. Không có mật khẩu sao lưu thì không ai mở được bản sao, kể cả nhà phát triển. Ngắt kết nối sẽ thu hồi quyền truy cập tại Google.</li>
+</ul>
+<p lang="vi">Mở chính sách này từ ứng dụng, hoặc quản lý gói trong Google Play, sẽ mở trình duyệt hoặc Play Store.</p>
+
+<h2 lang="vi">Dữ liệu chúng tôi thu thập</h2>
+<p lang="vi">Không có. Dayjar không có tài khoản, không có máy chủ của nhà phát triển, không phân tích sử dụng, không dịch vụ báo lỗi, không quảng cáo, không theo dõi và không dùng AI. Chúng tôi không thu thập, không bán và không chia sẻ bất kỳ thông tin cá nhân nào. Điều bạn viết chỉ rời khỏi điện thoại khi bạn chọn: dưới dạng tệp sao lưu bạn lưu, bản sao đã mã hoá trong Google Drive của chính bạn, hoặc lá thư bạn trao qua bảng chia sẻ.</p>
+
+<h2 lang="vi">Xoá dữ liệu</h2>
+<ul lang="vi">
+  <li>Mọi trang viết, lá thư hay thói quen đều xoá được trong ứng dụng.</li>
+  <li>Xoá cả cuốn sổ: Cài đặt Android &gt; Ứng dụng &gt; Dayjar &gt; Bộ nhớ &gt; Xoá bộ nhớ, hoặc gỡ ứng dụng. Cả hai cách xoá mọi thứ trên máy, kể cả khoá, và không thể hoàn tác.</li>
+  <li>Google Drive: trong Dayjar, Cài đặt &gt; Sao lưu &gt; Google Drive &gt; Ngắt kết nối sẽ dừng sao lưu và xoá khoá giữ trên máy. Các bản đã sao lưu vẫn nằm ẩn trong Drive cho tới khi bạn xoá chúng trong Google Drive: Cài đặt &gt; Quản lý ứng dụng &gt; Dayjar &gt; Tuỳ chọn &gt; Xoá dữ liệu ẩn của ứng dụng.</li>
+  <li>Tệp sao lưu bạn đã lưu là tệp bình thường; xoá chúng ở nơi bạn đã đặt.</li>
+</ul>
+
+<h2 lang="vi">Trẻ em</h2>
+<p lang="vi">Dayjar không hướng tới trẻ em và không thu thập thông tin từ bất kỳ ai, kể cả trẻ em.</p>
+
+<h2 lang="vi">Thay đổi chính sách</h2>
+<p lang="vi">Nếu chính sách thay đổi, phiên bản mới sẽ được đăng tại địa chỉ này cùng ngày cập nhật mới.</p>
+
+<h2 lang="vi">Liên hệ</h2>
+<p lang="vi">Câu hỏi về quyền riêng tư: <a href="mailto:admin@vietbyte.tech">admin@vietbyte.tech</a></p>
+
+</main>
+</body>
+</html>
